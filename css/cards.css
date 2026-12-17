@@ -58,6 +58,18 @@
     grid-column: auto/span 4;
 }
 
+@media (max-width: 800px) {
+    .grid .g-col-md-4 {
+        grid-column: auto/span 6;
+    }
+}
+
+@media (max-width: 500px) {
+    .grid .g-col-md-4 {
+        grid-column: auto/span 12;
+    }
+}
+
 .card {
 /*    --bs-card-spacer-y: 1rem;*/
 /*    --bs-card-spacer-x: 1rem;*/
@@ -67,14 +79,14 @@
     --bs-card-title-color: ;
     --bs-card-subtitle-color: ;
     --bs-card-border-width: 1px;
-    --bs-card-border-color: rgba(0, 0, 0, 0.175);
+    --bs-card-border-color: #e2dfd9;
 /*    --bs-card-border-radius: 0.25rem;*/
     --bs-card-border-radius: 0.5rem;
     --bs-card-box-shadow: ;
     --bs-card-inner-border-radius: calc(0.25rem - 1px);
     --bs-card-cap-padding-y: 0.5rem;
     --bs-card-cap-padding-x: 1rem;
-    --bs-card-cap-bg: rgba(52, 58, 64, 0.25);
+    --bs-card-cap-bg: #f7f6f3;
     --bs-card-cap-color: ;
     --bs-card-height: ;
     --bs-card-color: ;

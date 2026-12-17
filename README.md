@@ -53,7 +53,11 @@ Here's how to edit this website!
 
 ### How to add a publication to the website
 
-1. go to the file `_bibliography/citations.bib` and add the publication.
+1. go to the file `_bibliography/citations.bib` and add the publication. `year` must be a year or `in press`; anything else is not shown.
+
+	The publications page tags each entry by its type: `@inproceedings` and `@conference` are conference papers, `@book`, `@incollection` and `@inbook` are books / chapters, and everything else is a journal article if it has a `journal`, or a manuscript if it has none (or the journal is arXiv, PsyArXiv or Research Square).
+
+2. give it a `theme`, spelled exactly as in `research-map/themes.yaml`, e.g. `theme = {AI and cognition}`. This is used for the topic filter on the publications page and for the research map on the homepage. The map rebuilds when the site deploys; see `research-map/README.md`.
 
 ### How to add an image to the people carousel
 

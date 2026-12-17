@@ -7,6 +7,19 @@
 	<span style="font-weight: bold;">{{entry.title}}</span>.
 {% endif %}
 
+{% case type %}
+	{% when "inproceedings", "conference" %}{% assign tag = "conference" %}
+	{% when "book", "incollection", "inbook" %}{% assign tag = "book" %}
+	{% else %}
+		{% if entry.journal == nil or entry.journal contains "rXiv" or entry.journal == "Research Square" %}
+			{% assign tag = "manuscript" %}
+		{% else %}
+			{% assign tag = "journal" %}
+		{% endif %}
+{% endcase %}
+<span class="pub-tag" data-type="{{tag}}">{% if tag == "book" %}book / chapter{% else %}{{tag}}{% endif %}</span>
+{% if entry.theme %}<span class="pub-tag" data-theme="{{entry.theme}}">{{entry.theme}}</span>{% endif %}
+
 <span class="minilinks">
 	{% if entry.abstract %}
 		<a onclick="toggle('{{entry.key}}_abstract')">[Abstract]</a>
@@ -51,15 +64,3 @@
 	<p class="abstract" id="{{entry.key}}_abstract"> <b>Abstract:</b> {{ entry.abstract }}</p>
 {% endif %}
 	<p class="bibtex" id="{{entry.key}}_bibtex"> <b>BibTeX:</b> {{ entry.bibtex }}</p>
-
-
-<script>
-function toggle(key) {
-	var element = document.getElementById(key)
-	if (element.style.display == 'block') {
-		element.style.display = 'none'
-	} else {
-		element.style.display = 'block'
-	}
-}
-</script>

@@ -8,14 +8,14 @@ $image-width: 150px;
 }
 
 .name {
-	color: rgb(99, 112, 184);
+	color: $link-color;
 }
 
 .member {
 	width: 100%;
 	padding-bottom: $spacing-unit;
 	display: inline-block;
-	color: grey;
+	color: $grey-color;
     padding-left: 20px;
 }
 

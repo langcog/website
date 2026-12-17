@@ -1,20 +1,18 @@
 <header class="site-header">
+  <div class="header-inner">
 
-  <a href="{{site.url}}{{ site.baseurl }}/"><img class="header-logo" src="{{site.url}}{{site.baseurl}}/images/site_logo.png" alt="LangCog Lab"></img></a>
-
-  <div class="wrapper">
+    <a class="header-brand" href="{{site.url}}{{ site.baseurl }}/">
+      <img src="{{site.url}}{{site.baseurl}}/images/lab_logo_stanford.png" alt="">
+      <span>Language &amp; Cognition Lab <small>Stanford University</small></span>
+    </a>
 
     <nav class="site-nav">
-      <a href="#" class="menu-icon">
-        <svg viewBox="0 0 18 15">
-          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
-          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
-          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
-        </svg>
-      </a>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+              onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))">
+        <svg viewBox="0 0 20 17"><path d="M0 0h20v3H0zM0 7h20v3H0zM0 14h20v3H0z"/></svg>
+      </button>
 
       <div class="trigger">
-
         {% for eachPage in site.pages %}
           {% if eachPage.title %}
           <div class="page-link-wrapper{% if page.title == eachPage.title %} active{% endif %}">
@@ -26,5 +24,4 @@
     </nav>
 
   </div>
-
 </header>

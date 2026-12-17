@@ -41,6 +41,16 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build research map
+        run: |
+          pip install -r research-map/requirements.txt
+          python research-map/make_papers.py
+          python research-map/build.py --themes research-map/themes.generated.yaml --out research-map/site
+          cp research-map/site/research-map.js js/
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

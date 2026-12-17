@@ -21,7 +21,7 @@ exclude:
   - "wikiuploads"
   - "ignore"
 
-exclude: [vendor]
+exclude: [vendor, research-map]
 
 keep_files:
   - "files"
@@ -47,6 +47,8 @@ scholar:
   details_dir:    bibliography
   details_layout: bibtex.html
   details_link:   "[Abstract/BibTeX]"
+
+  bibtex_skip_fields: [abstract, month_numeric, theme]
 
   query: "@*"
 

@@ -12,24 +12,23 @@ $base-line-height: 1.25;
 
 $spacing-unit:     20px;
 
-$text-color:       #3B3B3B;
+// Palette: warm neutrals, with the link blue and accent red taken from the lab logo
+$text-color:       #33363a;
+$heading-color:    #26282b;
 $background-color: #ffffff;
-$brand-color:      #39e22a;
-
-$grey-color:       #ffffff;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
-
-$link-color:		#495eb9;
-$active-link-color:	#8699eb;
-$navbar-color:		#ffffff;
+$surface-color:    #f7f6f3;
+$border-color:     #e2dfd9;
+$grey-color:       #6a6d72;
+$link-color:       #1d5f9e;
+$active-link-color: #123f6b;
+$accent-color:     #b8141a;
 
 $on-palm:          1079px;
 $on-laptop:        1080px;
 
-$fill-width:		85%;
-
-$logo-height:		65px;
+$content-width:    960px;
+$header-width:     1200px;
+$logo-height:      68px;
 
 // Using media queries with like this:
 // @include media-query($palm) {
@@ -81,33 +80,6 @@ $logo-height:		65px;
     font-size: 12px;
     border: none;
 }*/
-
-h1 {
-    font-weight: normal;
-    font-size: 25px;
-}
-
-h2 {
-    font-weight: normal;
-    font-size: 20px;
-}
-
-h3 {
-    font-weight: normal;
-    // font-size: 20px;
-    font-weight: bold;
-    // color: lightgrey;
-    font-size: $base-font-size;
-}
-
-a {
-    color: rgb(99, 112, 184);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
 
 .journal {
     font-style: italic;
@@ -210,8 +182,53 @@ button::-moz-focus-inner { outline: 0; border: 0; zoom: normal; }
     font-size: $base-font-size * 0.7;
 
     a {
-        background-color: #eee;
+        background-color: $surface-color;
+        cursor: pointer;
     }
+}
+
+.pub-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: $spacing-unit;
+
+    button {
+        padding: 5px 12px;
+        border: 1px solid $border-color;
+        border-radius: 4px;
+        background-color: $background-color;
+        color: $text-color;
+        font: inherit;
+        font-size: $small-font-size;
+        cursor: pointer;
+
+        &:hover {
+            border-color: $link-color;
+        }
+
+        &[aria-pressed="true"] {
+            border-color: $link-color;
+            background-color: $link-color;
+            color: $background-color;
+        }
+    }
+}
+
+.pub-year {
+    margin-bottom: $spacing-unit * 1.5;
+}
+
+.pub-tag {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: $surface-color;
+    color: $grey-color;
+    font-size: $base-font-size * 0.7;
+
+    &[data-type="journal"]    { background-color: #e6eef6; color: #1d4f82; }
+    &[data-type="conference"] { background-color: #e8f1ea; color: #2c6138; }
+    &[data-type="book"]       { background-color: #f6ebdd; color: #7a4a10; }
 }
 
 // twitter

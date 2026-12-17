@@ -4,9 +4,7 @@ title: Books
 permalink: /books
 ---
 
-<div style = "text-align:center">
-<img src="{{site.url}}{{site.baseurl}}/images/Books.png" alt="Books">
-</div>
+# Books
 
 <div class="books-grid">
   <div class="book-card">

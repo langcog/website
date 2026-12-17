@@ -47,11 +47,12 @@
   logo: images/resources/epaq-logo.png
   thumbnail: images/resources/epaq.png
 
-- item: saycam
-  title: SAYcam
-  subtitle: Collection of over 1700 videos recorded via head camera across three children 6–32 months old
-  href: https://nyu.databrary.org/volume/564
-  thumbnail: images/resources/saycam.png
+- item: levante
+  title: LEVANTE
+  subtitle: Framework of measures, tools, and shared data for studying variability in children's learning and development
+  href: https://researcher.levante-network.org/
+  logo: images/resources/levante-logo.svg
+  thumbnail: images/resources/levante.png
 
 - item: babyview
   title: BabyView

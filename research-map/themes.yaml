@@ -1,0 +1,29 @@
+# Themes for the research map and the publications page. Each paper names its theme in the `theme` field in
+# citations.bib, spelled exactly as here. First draft of the groupings by Claude Opus 5.5, from titles; change freely.
+# Options (cut:, add:, ignore_words:, layout:) are documented at https://github.com/xuyiqing/research-map
+layout: bubbles
+timeline: switch
+
+themes:
+  - name: Pragmatics and communication
+    color: '#0b4f6c'
+  - name: Word learning and vocabulary
+    color: '#5f8a3a'
+  - name: Children's attention and learning environment
+    color: '#b07d1a'
+  - name: Measurement and developmental methods
+    color: '#2f7f7a'
+  - name: Open science and metascience
+    color: '#5a5ea8'
+  - name: Language, cognition, and culture
+    color: '#c2563f'
+  - name: AI and cognition
+    color: '#a8003b'
+
+# in the bibliography but left off the map
+omit:
+  - raz2023                                   # conference version of raz2025
+  - frank2016chasing                          # book review
+
+# words in so many of these papers that they say nothing about topic
+ignore_words: [children, child, language, development, developmental, learning, data, age, work, abstract]
