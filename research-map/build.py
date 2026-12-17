@@ -670,10 +670,11 @@ def build(papers_path, themes_path, out_dir):
     ys = [e[1] for e in entries(papers)]
     need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * (max(ys) - min(ys) + 1)
     W, pos = fit_width(pos, labels, halos, 600, 1600, need)
+    Hmap = H  # langcog: the map keeps its own height; the box grows when switching to the timeline
     H = max(H, 70 * len(themes) + 60)
     tpos, ghost, axis, Ht = timeline(papers, themes, W, H)
     H = max(H, Ht)
-    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
+    wide = dict(W=W, H=Hmap, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
     # narrow screens: the same map turned on its side
     if overlap:
         pos, labels, halos, H = venn(papers, themes, tall=True)
